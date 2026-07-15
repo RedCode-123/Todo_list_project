@@ -1,5 +1,5 @@
 "use strict";
-import {projectTasks, Task, ChecklistItem} from './main.js';
+import {projectTasks, Task, ChecklistItem, mainView} from './main.js';
 import deleteImg from "./media/delete.svg";
 import editImg from "./media/edit.svg";
 import checkImg from "./media/check.svg";
@@ -12,7 +12,7 @@ export class FormViewer {
      #cancelBtn = document.querySelector(".dialog-task>.task-form #cancel-btn");
      #createBtn = document.querySelector(".dialog-task >.task-form #create-btn");
     #editBtn = document.querySelector(".dialog-task >.task-form #edit-btn");
-    #gotoEditBtn = document.querySelector(".dialog-task >.task-form #goto-edit-btn")
+    #gotoEditBtn = document.querySelector(".dialog-task >.task-form #goto-edit-btn");
      #checklistInput = document.querySelector(".dialog-task >.task-form #checklist-input");
      #checklistOutput = document.querySelector(".dialog-task >.task-form #checklist-output");
      #dialog = document.querySelector(".dialog-task");
@@ -76,6 +76,8 @@ export class FormViewer {
         this.#dialog.showModal();
         this.#formTitle.innerText = "Creating Task";
 
+        // Ponemos el cursor en el primer input
+        this.#title.focus();
         // Mostramos el botón "Crear" y oculta el botón de editar
         this.#currentBtn("create");
 
@@ -199,7 +201,7 @@ export class FormViewer {
             // console.log(checklistInput.value);
             let checklistItem = new ChecklistItem(this.#checklistInput.value);
             // console.log(checklistItem)
-            this.#checklist.push(checklistItem);
+            this.#checklist.unshift(checklistItem);
             this.#checklistInput.value = "";
             this.#printChecklist()
         }
@@ -210,9 +212,10 @@ export class FormViewer {
         this.#printChecklist()
     }
 
-    #editObjectTask(){
+    #editObjectTask(task){
 
-        let newTask = {
+        let newTaskData = {
+            projectId: task.projectId,
             id: this.#id,
             title: this.#title.value,
             description: this.#description.value,
@@ -221,42 +224,44 @@ export class FormViewer {
             note: this.#note.value,
             checklist: this.#checklist
         };
+        let newTask = new Task(newTaskData);
 
-        projectTasks.splice(newTask.id, 1, newTask);
-        // console.log(projectTasks);
         this.closeTaskModal();
         this.#createBtn.style.display ="inline";
         this.#editBtn.style.display ="none";
+        projectTasks.splice(newTask.id, 1, newTask);
+        mainView.renderTasks(newTask.projectId)
 
+        // console.log(projectTasks);
+        // return newTask;
     }
 
-    #fillFormWithTaskData(obj, formTitle) {
+    #fillFormWithTaskData(task, formTitle) {
         // Esta función rellena el formulario con los datos del objeto (Obj)
         // que debe ser una instancia de Task
         // formTitle es el título del formulario
-       if (obj instanceof Task) {
+       if (task instanceof Task) {
            this.#formTitle.innerText = formTitle;
-           this.#id = obj.id;
-           this.#title.value = obj.title;
-           this.#description.value = obj.description;
-           this.#dueDate.value = obj.dueDate;
-           this.#priority.value = obj.priority;
-           this.#note.value = obj.note;
-           this.#checklist = obj.checklist;
+           this.#id = task.id;
+           this.#title.value = task.title;
+           this.#description.value = task.description;
+           this.#dueDate.value = task.dueDate;
+           this.#priority.value = task.priority;
+           this.#note.value = task.note;
+           this.#checklist = task.checklist;
            this.#printChecklist();
        }
     }
 
-    showEditTask(obj){
+    showEditTask(task){
         // <<showEditTask>>
         this.#disableFormInputs(false);
-           this.showCreateTask();
-           this.#fillFormWithTaskData(obj,"Editing Task");
-           // Ocultamos el botón de "Crear" y mostramos el botón para editar
-
-            this.#currentBtn("edit");
-
-           this.#editBtn.addEventListener("click",this.#editObjectTask.bind(this));
+        this.showCreateTask();
+        this.#fillFormWithTaskData(task,"Editing Task");
+        // Ocultamos el botón de "Crear" y mostramos el botón para editar
+        this.#currentBtn("edit");
+        // this.#editBtn.addEventListener("click",this.#editObjectTask.bind(this));
+        this.#editBtn.addEventListener("click",() => {this.#editObjectTask(task)});
 
     }
 

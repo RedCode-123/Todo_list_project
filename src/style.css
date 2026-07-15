@@ -4,17 +4,24 @@
     --text_color: white;
     --background_color:  black;
     --primary_color: blue;
-    --secondary_color: whiteF;
+    --secondary_color: white;
     --accent_color: green;
     --alert_color: red;
     --font-size-normal: 1.3rem;
     --font-size-large: 2rem;
+
+    --media-width-small: 550px;
 }
 /* Estilo del formulario que pide los datos de la task  */
 /* <<formTask>> */
 
 .checklist-item-done {
     text-decoration: line-through var(--alert_color) 2px;
+}
+
+body {
+    margin: 0;
+    padding: 0;
 }
 
 button,
@@ -27,29 +34,34 @@ textarea {
    box-sizing: border-box;
 }
 
-
 .dialog-task input,
-.dialog-taskselect,
+.dialog-task select,
 .dialog-task textarea {
-   background-color: var(--secondary_color);
+   background-color: var(--background_color);
 }
 
-.dialog-task select {
-    background-color:  var(--background_color);
-}
 
 
 .dialog-task #checklist-output span input {
     background-color: var(--background_color);
 }
 
-input:hover:disabled,
-select:hover:disabled,
-textarea:hover:disabled,
+.dialog-task input:hover:disabled,
+.dialog-task select:hover:disabled,
+.dialog-task textarea:hover:disabled,
 .dialog-task #checklist-output span input:hover:disabled
 {
     background-color: var(--alert_color);
 }
+
+.dialog-task input:hover,
+.dialog-task select:hover,
+.dialog-task textarea:hover,
+.dialog-task #checklist-output span input:hover
+{
+    background-color: var(--accent_color);
+}
+
 .dialog-task {
     color: var(--text_color);
     font-size: var(--font-size-normal);
@@ -70,9 +82,8 @@ textarea:hover:disabled,
     display: flex;
     flex-direction: column;
     align-content: space-evenly;
-    /* min-height: auto; */
-    /* min-width: auto; */
-    width: 65ch;
+    gap:  10px;
+    max-inline-size: 540px;
     border: none;
 }
 
@@ -86,16 +97,18 @@ textarea:hover:disabled,
     display: none;
 }
 
-.dialog-task #cancel-btn,
-.dialog-task #close-btn-sec > #close-btn
+.dialog-task #cancel-btn
 {
     background-color: var(--secondary_color);
+    color:  var(--background_color);
 }
+
 .dialog-task #create-btn,
 .dialog-task #edit-btn ,
 .dialog-task #goto-edit-btn,
 .dialog-task #checklist-output span button,
-.dialog-task #checklist-label button
+.dialog-task #checklist-label button,
+.dialog-task #close-btn-sec > #close-btn
 {
     background-color: var(--primary_color);
 }
@@ -138,14 +151,104 @@ textarea:hover:disabled,
     height: fit-content;
 }
 
-.dialog-task .buttons,
-.dialog-task > #close-btn-sec
+
+
+
+.dialog-task .buttons
 {
     display: flex;
     justify-content:  flex-end;
+
 }
 .dialog-task #priority-section {
     align-items: center;
 }
 
+.dialog-task > #close-btn-sec {
+    height: 40px;
+    inline-size: var(--media-width-small);
+    position: relative;
+}
 
+.dialog-task #close-btn-sec #close-btn {
+    display: block;
+    position: absolute;
+    right:0;
+}
+
+/* ------------main ---------------------------*/
+
+main {
+    inline-size: auto;
+    block-size: 100dvh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+.wrapper {
+    inline-size: var(--media-width-small);
+    font-size: var(--font-size-normal);
+    padding-inline: 1rem;
+    background-color: var(--background_color);
+    color: var(--text_color);
+    display: flex;
+    flex-wrap: wrap;
+    flex-direction: column;
+    align-items: center;
+}
+
+.project-section {
+    inline-size: 100%;
+    display: flex;
+    flex-direction: column;
+}
+.project-section  > span {
+    font-size: var(--font-size-large);
+}
+
+:is(.project-name, button) {
+   background-color: var(--background_color);
+    /* flex: 1; */
+}
+
+.project-section .project-menu {
+    display: flex;
+   justify-content: end;
+}
+
+.task-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 2rem;
+}
+
+.task-list  li {
+    flex: 1;
+    display: grid;
+    grid-template-columns: 3fr 1fr;
+    border: 1px solid var(--secondary_color);
+}
+:is(.task-info, .task-menu) {
+    display: grid;
+    grid-template-columns: 1fr;
+    grid-template-rows: repeat(3, 1fr);
+    /* place-content: center; */
+    text-align: center;
+}
+
+[class^="task-menu-show-btn-"],
+.new-task-btn
+{
+    background-color: var(--primary_color);
+}
+
+.new-project-btn,
+[class^="task-menu-edit-btn-"],
+[class^="task-menu-delete-btn-"]
+{
+
+    background-color: var(--secondary_color);
+    color:  var(--background_color);
+}

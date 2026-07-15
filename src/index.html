@@ -1,75 +1,112 @@
 <!doctype html>
 <html class="no-js" lang="">
-    <head>
-        <meta charset="utf-8">
-        <meta http-equiv="x-ua-compatible" content="ie=edge">
-        <title>Todo List Project</title>
-        <meta name="description" content="">
-        <meta name="viewport" content="width=device-width, initial-scale=1">
 
-        <!-- <link rel="apple-touch-icon" href="/apple-touch-icon.png"> -->
-        <!-- Place favicon.ico in the root directory -->
+<head>
+    <meta charset="utf-8">
+    <meta http-equiv="x-ua-compatible" content="ie=edge">
+    <title>Todo List Project</title>
+    <meta name="description" content="">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
 
-    </head>
-    <body>
-        <main>
-            <dialog class="dialog-task">
-                <div id="close-btn-sec">
-                    <button id="close-btn" type="button">
-                        <img src="./media/close.svg" alt="Close button" />
-                    </button>
+    <!-- <link rel="apple-touch-icon" href="/apple-touch-icon.png"> -->
+    <!-- Place favicon.ico in the root directory -->
+
+</head>
+
+<body>
+    <dialog class="dialog-task">
+        <div id="close-btn-sec">
+            <button id="close-btn" type="button">
+                <img src="./media/close.svg" alt="Close button" />
+            </button>
+        </div>
+        <form class="task-form" action="">
+            <fieldset>
+                <legend>Task form</legend>
+                <label id="title-label" for="title">
+                    Title: <input type="text" id="title" name="title" value="" />
+                </label>
+
+                <label id="description-label" for="description">
+                    Description: <input type="text" min="1980-01-01" id="description" name="description" value="" />
+                </label>
+
+                <label id="date-label" for="date">Date:
+                    <input type="date" id="date" name="date">
+                </label>
+                <div id="priority-section">
+                    <p>Priority: </p>
+                    <select id="priority" name="priority">
+                        <option value="high">High</option>
+                        <option value="medium" selected>Medium</option>
+                        <option value="low">Low</option>
+                    </select>
                 </div>
-                <form class="task-form" action="">
-                   <fieldset>
-                        <legend>Task form</legend>
-                        <label id="title-label" for="title">
-                            Title: <input type="text" id="title" name="title" value=""/>
-                        </label>
 
-                        <label id="description-label" for="description">
-                            Description: <input type="text" min="1980-01-01" id="description" name="description" value=""/>
-                        </label>
+                <div>
+                    <p>Note:</p>
+                    <textarea id="note" rows="5" cols="60"></textarea>
+                </div>
 
-                        <label id="date-label" for="date">Date:
-                            <input type="date" id="date" name="date">
-                        </label>
-                        <div id="priority-section">
-                            <p>Priority: </p>
-                            <select id="priority" name="priority">
-                                    <option value="high">High</option>
-                                    <option value="medium" selected>Medium</option>
-                                    <option value="low">Low</option>
-                                </select>
-                        </div>
+                <label id="checklist-label" for="checklist"> <!-- TODO -->
+                    Checklist: <input type="text" id="checklist-input" name="checklist" value="" />
+                    <button id="checklist-btn" type="button">+</button>
+                </label>
+                <div id="checklist-output">
+                    <!-- Aquí irán apareciendo la lista de tareas -->
+                </div>
 
-                        <div>
-                            <p>Note:</p>
-                            <textarea id="note" rows="5" cols="60"></textarea>
-                        </div>
-
-                         <label id="checklist-label" for="checklist"> <!-- TODO -->
-                            Checklist: <input type="text" id="checklist-input" name="checklist" value=""/>
-                            <button id="checklist-btn" type="button">+</button>
-                        </label>
-                            <div id="checklist-output">
-                                <!-- Aquí irán apareciendo la lista de tareas -->
-                            </div>
-
-                        <div class="buttons">
-                            <button id="cancel-btn" type="button">Cancel</button>
-                            <button id="create-btn" type="button">Create</button>
-                            <button id="edit-btn" type="button">Save</button>
-                            <button id="goto-edit-btn" type="button">Edit</button>
-                        </div>
-                   </fieldset>
-                </form>
+                <div class="buttons">
+                    <button id="cancel-btn" type="button">Cancel</button>
+                    <button id="create-btn" type="button">Create</button>
+                    <button id="edit-btn" type="button">Save</button>
+                    <button id="goto-edit-btn" type="button">Edit</button>
+                </div>
+            </fieldset>
+        </form>
 
 
-                <!-- TODO Checar el projecto Book para ver como se usa insertAdjacentHTML -->
-                <!-- <button autofocus>
-                        Accept
-                </button> -->
-            </dialog>
-        </main>
-    </body>
+        <!-- TODO Checar el projecto Book para ver como se usa insertAdjacentHTML -->
+        <!-- <button autofocus>
+Accept
+</button> -->
+    </dialog>
+    <main>
+        <div class="wrapper">
+                <div class="project-section">
+                    <span>Project: </span>
+                    <select class="project-name" name="project">
+                        <option value="default 1" selected>Default 1</option>
+                        <option value="default 2" selected>Default 2</option>
+                    </select>
+                    <div class="project-menu">
+                        <button class="new-project-btn" type="button">New Project</button>
+                        <button class="new-task-btn" type="button">New Task</button>
+                    </div>
+                    <ul class="task-list">
+                        <!-- <li>
+                                                    <div class="task-info">
+                                                        <span>High</span>
+                                                        <span>19-julio-2026</span>
+                                                        <span>Terminar el projecto de TODO List</span>
+                                                    </div>
+                                                    <div class="task-menu">
+                                                        <button class="task-menu-show-btn">
+                                                            Show
+                                                        </button>
+                                                        <button class="task-menu-edit-btn">
+                                                            Edit
+                                                        </button>
+                                                        <button class="task-menu-delete-btn">
+                                                            Delete
+                                                        </button>
+
+                                                    </div>
+                                                </li> -->
+                    </ul>
+                </div>
+        </div>
+    </main>
+</body>
+
 </html>
