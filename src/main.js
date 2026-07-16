@@ -26,6 +26,10 @@ class Project {
     set taskList(list) {
         this.#taskList = list;
     }
+    deleteTask(index) {
+        let remove = this.#taskList.splice(index, 1);
+        return remove;
+    }
 }
 
 
@@ -87,24 +91,54 @@ export class Task {
 class MainView {
     #projectsSelect = document.querySelector(".project-name");
     #taskList = document.querySelector(".task-list");
+    #newProjectBtn = document.querySelector(".new-project-btn");
+
+    #dialogProject = document.querySelector(".dialog-project");
+    #closeBtnNewProject = document.querySelector(".dialog-project .close-btn");
+    #cancelBtnNewProject = document.querySelector(".dialog-project .cancel-btn");
+    #textNewProject =  document.querySelector(".dialog-project .title");
+    #createBtnNewProject = document.querySelector(".dialog-project .create-btn");
     constructor() {
-        // TODO Construir la lista de los projectos #projectSelect;
-        this.#projectsSelect.innerHTML = projects.map((project, index) => {
-            return `
-                <option value="${project.id}">${project.name}</option>
-                `;
+            this.renderProjects();
 
-        } ).join("");
+            this.#projectsSelect.addEventListener("change", ()=> {
+                this.renderTasks(this.#projectsSelect.value);
+            })
 
-        this.#projectsSelect.addEventListener("change", ()=> {
-            this.renderTasks(this.#projectsSelect.value);
-        }
+        this.#newProjectBtn.addEventListener("click", () =>{
+            // let newProj = prompt("Project's Name:");
+            // console.log(newProj);
+            this.#closeBtnNewProject.onclick =() => {
+                this.#dialogProject.close();
+            }
+            this.#cancelBtnNewProject.onclick =() => {
+                this.#dialogProject.close();
+            }
 
-                                             )
-        this.renderTasks();
+            // textNewProject.addEventListener("keydown", this.#createNewProject)
+            this.#textNewProject.addEventListener("keydown", (e) => {
+                if (e.key === "Enter") {
+                    e.preventDefault();
+                    this.#createNewProject()
+                }
+            });
+
+
+
+            this.#createBtnNewProject.onclick =() => {
+                this.#createNewProject();
+            }
+
+            this.#dialogProject.showModal();
+            this.#textNewProject.focus();
+
+
+        })
+
     }
         renderTasks(value=0) {
             // console.log(projects[value])
+            this.#taskList.innerHTML= "";
             this.#taskList.innerHTML = projects[value].taskList.map((task) => {
                 return `
                         <li>
@@ -136,6 +170,7 @@ class MainView {
                     projectTasks = projects[value].taskList;
                     formViewer.showTask(currentTask);
                     projects[value].taskList = projectTasks;
+
                 })
             });
 
@@ -146,10 +181,49 @@ class MainView {
                     projectTasks = projects[value].taskList;
                     formViewer.showEditTask(currentTask);
                     projects[value].taskList = projectTasks;
+
                 })
             });
 
+
+            let taskDeleteBtn = document.querySelectorAll("button[class^='task-menu-delete-btn-']");
+            taskDeleteBtn.forEach((btn, idx) => {
+                btn.addEventListener("click", () => {
+                    projects[value].deleteTask(idx);
+                    this.renderTasks(value)
+                })
+            });
+
+            let newTaskBtn = document.querySelector(".new-task-btn");
+            newTaskBtn.onclick = () => {
+                projectTasks = projects[value].taskList;
+                formViewer.showCreateTask(value);
+                projects[value].taskList = projectTasks;
+
+            };
+
         }
+
+    renderProjects() {
+        this.#projectsSelect.innerHTML = projects.map((project, index) => {
+            return `
+                <option value="${project.id}">${project.name}</option>
+                `;
+
+        } ).join("");
+    };
+
+
+    #createNewProject() {
+        let newProject = new Project(this.#textNewProject.value, projects.length);
+        projects.push(newProject);
+        this.renderProjects();
+        this.renderTasks(newProject.id);
+        let selected = document.querySelector(`.project-name>option[value='${newProject.id}']`);
+        selected.selected = true;
+        this.#textNewProject.value = "";
+                this.#dialogProject.close();
+    }
 
     }
 
@@ -216,3 +290,4 @@ currentProject = projects[0];
 // ---------------------------------------------------------------
 
 export let mainView = new MainView();
+mainView.renderTasks();

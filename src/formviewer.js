@@ -8,26 +8,27 @@ import checkImg from "./media/check.svg";
 export class FormViewer {
     // <<FormViewer>>
      #checklist;
-     #closeBtn = document.querySelector(".dialog-task #close-btn-sec > #close-btn");
-     #cancelBtn = document.querySelector(".dialog-task>.task-form #cancel-btn");
-     #createBtn = document.querySelector(".dialog-task >.task-form #create-btn");
+     #closeBtn = document.querySelector(".dialog-task .close-btn-sec > .close-btn");
+     #cancelBtn = document.querySelector(".dialog-task>.task-form .cancel-btn");
+     #createBtn = document.querySelector(".dialog-task >.task-form .create-btn");
     #editBtn = document.querySelector(".dialog-task >.task-form #edit-btn");
     #gotoEditBtn = document.querySelector(".dialog-task >.task-form #goto-edit-btn");
      #checklistInput = document.querySelector(".dialog-task >.task-form #checklist-input");
      #checklistOutput = document.querySelector(".dialog-task >.task-form #checklist-output");
      #dialog = document.querySelector(".dialog-task");
-     #title = document.querySelector(".dialog-task >.task-form #title");
+     #title = document.querySelector(".dialog-task >.task-form .title");
      #description = document.querySelector("dialog #description");
      #dueDate = document.querySelector(".dialog-task >.task-form #date");
      #priority  = document.querySelector(".dialog-task >.task-form #priority");
      #note = document.querySelector(".dialog-task >.task-form #note");
      #id;
-    #formTitle = document.querySelector("dialog>form>fieldset>legend");
+    #formTitle = document.querySelector(".dialog-task>form>fieldset>legend");
 
     constructor() {
         this.#id = projectTasks.length;
         this.#title.value = "";
         this.#description.value = "";
+        // TODO Volverla una función
         const todayDate = new Date();
         let year = todayDate.getFullYear();
         let month = (todayDate.getMonth()+1)<10
@@ -44,10 +45,11 @@ export class FormViewer {
         this.#checklist=[];
     }
 
-    #createObjectTask(){
+    #createObjectTask(projectId){
         // Este método devuelve un objeto con los datos del fórumlario
-        let newTask = {
-            id: this.#id,
+        let taskData = {
+            projectId: projectId,
+            id: projectTasks.length,
             title: this.#title.value,
             description: this.#description.value,
             dueDate: this.#dueDate.value,
@@ -56,12 +58,15 @@ export class FormViewer {
             checklist: this.#checklist
 
         };
-
+        let newTask = new Task(taskData);
         // TODO Falta agregar una clase ProjectTasks que controle
         // la lista de Tasks
-        projectTasks.push(newTask);
+        projectTasks.unshift(newTask);
+        console.log(projectTasks);
+        mainView.renderTasks(projectId)
         // console.log(projectTasks);
         this.closeTaskModal();
+
 
     }
     closeTaskModal() {
@@ -69,8 +74,16 @@ export class FormViewer {
         this.#dialog.close();
     }
 
-    showCreateTask() {
+    showCreateTask(projectId) {
     // <<showCreateTask>>
+        this.#title.value = "";
+        this.#description.value = "";
+        this.#dueDate.value = "";
+        this.#priority.value = "";
+        this.#note.value = "";
+        this.#checklist = [];
+        this.#checklistOutput.innerHTML="";
+
         this.#disableFormInputs(false);
         // Mostramos el formulario para una nueva tarea "Task"
         this.#dialog.showModal();
@@ -86,13 +99,22 @@ export class FormViewer {
         checklistBtn.addEventListener("click", this.#checklistAdd.bind(this));
         this.#checklistInput.addEventListener("keydown", (event) =>{
             // console.log(event.key);
+            // event.preventDefault();
             return event.key === "Enter" ? this.#checklistAdd() : undefined;
         });
 
 
-        this.#createBtn.addEventListener("click", this.#createObjectTask.bind(this));
+        // this.#createBtn.addEventListener("click", this.#createObjectTask.bind(this));
+        // this.#createBtn.addEventListener("click", () => {
+        //     this.#createObjectTask(projectId);
+        // });
+        this.#createBtn.onclick = () => {
+            this.#createObjectTask(projectId);
+        };
+
         this.#cancelBtn.addEventListener("click", this.closeTaskModal.bind(this));
         this.#closeBtn.addEventListener("click", this.closeTaskModal.bind(this));
+
     }
 
 
@@ -295,14 +317,14 @@ export class FormViewer {
         this.#checklistInput.disabled=bool;
     }
 
-    showTask(obj) {
+    showTask(task) {
         //<<showTask>>
         this.showCreateTask();
-        this.#fillFormWithTaskData(obj,"Showing Task");
+        this.#fillFormWithTaskData(task,"Showing Task");
         this.#currentBtn("show");
 
         this.#gotoEditBtn.addEventListener("click", () => {
-            this.showEditTask(obj)
+            this.showEditTask(task)
         })
         this.#disableFormInputs(true);
         this.#printChecklist(false);

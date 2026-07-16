@@ -34,6 +34,7 @@ textarea {
    box-sizing: border-box;
 }
 
+.dialog-project input,
 .dialog-task input,
 .dialog-task select,
 .dialog-task textarea {
@@ -54,6 +55,7 @@ textarea {
     background-color: var(--alert_color);
 }
 
+.dialog-project input:hover,
 .dialog-task input:hover,
 .dialog-task select:hover,
 .dialog-task textarea:hover,
@@ -62,22 +64,27 @@ textarea {
     background-color: var(--accent_color);
 }
 
-.dialog-task {
+.dialog-task,
+.dialog-project
+{
     color: var(--text_color);
     font-size: var(--font-size-normal);
     border: none;
     background-color: var(--background_color);
 }
 
+.dialog-project::backdrop,
 .dialog-task::backdrop {
     background-color: var(--background_color);
     opacity: 80%;
 }
 
+.dialog-project legend,
 .dialog-task legend {
     font-size: var(--font-size-large);
 }
 
+.dialog-project .task-form > fieldset,
 .dialog-task .task-form > fieldset {
     display: flex;
     flex-direction: column;
@@ -97,24 +104,29 @@ textarea {
     display: none;
 }
 
-.dialog-task #cancel-btn
+
+.dialog-project .cancel-btn,
+.dialog-task .cancel-btn
 {
     background-color: var(--secondary_color);
     color:  var(--background_color);
 }
 
-.dialog-task #create-btn,
+.dialog-project .create-btn,
+.dialog-task .create-btn,
 .dialog-task #edit-btn ,
 .dialog-task #goto-edit-btn,
 .dialog-task #checklist-output span button,
 .dialog-task #checklist-label button,
-.dialog-task #close-btn-sec > #close-btn
+.dialog-project .close-btn-sec > .close-btn,
+.dialog-task .close-btn-sec > .close-btn
 {
     background-color: var(--primary_color);
 }
 
 
 
+.dialog-project input:focus,
 .dialog-task input:focus,
 .dialog-task textarea:focus {
     border: 2px solid var(--accent_color);
@@ -127,7 +139,8 @@ textarea {
     flex-direction: column;
 }
 
-.dialog-task #title-label,
+.dialog-project .title-label,
+.dialog-task .title-label,
 .dialog-task #description-label,
 .dialog-task #checklist-label,
 .dialog-task #checklist-output span,
@@ -137,7 +150,8 @@ textarea {
 }
 
 
-.dialog-task #title-label>input,
+.dialog-project .title-label>input,
+.dialog-task .title-label>input,
 .dialog-task #description-label>input,
 .dialog-task #checklist-label>input,
 .dialog-task #checklist-output>span>input,
@@ -154,6 +168,7 @@ textarea {
 
 
 
+.dialog-project .buttons,
 .dialog-task .buttons
 {
     display: flex;
@@ -164,13 +179,15 @@ textarea {
     align-items: center;
 }
 
-.dialog-task > #close-btn-sec {
+.dialog-project > .close-btn-sec,
+.dialog-task > .close-btn-sec {
     height: 40px;
     inline-size: var(--media-width-small);
     position: relative;
 }
 
-.dialog-task #close-btn-sec #close-btn {
+.dialog-project .close-btn-sec .close-btn,
+.dialog-task .close-btn-sec .close-btn {
     display: block;
     position: absolute;
     right:0;

@@ -14,17 +14,40 @@
 </head>
 
 <body>
+    <dialog class="dialog-project">
+        <div class="close-btn-sec">
+            <button class="close-btn" type="button">
+                <img src="./media/close.svg" alt="Close button" />
+            </button>
+        </div>
+        <form class="task-form" action="">
+            <fieldset>
+                <legend>Project's name</legend>
+                <label class="title-label" for="title-project">
+                    Title: <input type="text" id="title-project" class="title" name="title" value="" />
+                </label>
+
+
+                <div class="buttons">
+                    <button class="cancel-btn" type="button">Cancel</button>
+                    <button class="create-btn" type="button">Create</button>
+                </div>
+            </fieldset>
+        </form>
+    </dialog>
+
+
     <dialog class="dialog-task">
-        <div id="close-btn-sec">
-            <button id="close-btn" type="button">
+        <div class="close-btn-sec">
+            <button class="close-btn" type="button">
                 <img src="./media/close.svg" alt="Close button" />
             </button>
         </div>
         <form class="task-form" action="">
             <fieldset>
                 <legend>Task form</legend>
-                <label id="title-label" for="title">
-                    Title: <input type="text" id="title" name="title" value="" />
+                <label id="title-label"  class="title-label" for="title">
+                    Title: <input type="text" id="title" class="title" name="title" value="" />
                 </label>
 
                 <label id="description-label" for="description">
@@ -57,8 +80,8 @@
                 </div>
 
                 <div class="buttons">
-                    <button id="cancel-btn" type="button">Cancel</button>
-                    <button id="create-btn" type="button">Create</button>
+                    <button class="cancel-btn" type="button">Cancel</button>
+                    <button class="create-btn" type="button">Create</button>
                     <button id="edit-btn" type="button">Save</button>
                     <button id="goto-edit-btn" type="button">Edit</button>
                 </div>
@@ -74,7 +97,7 @@ Accept
     <main>
         <div class="wrapper">
                 <div class="project-section">
-                    <span>Project: </span>
+                    <span>Select Project: </span>
                     <select class="project-name" name="project">
                         <option value="default 1" selected>Default 1</option>
                         <option value="default 2" selected>Default 2</option>
