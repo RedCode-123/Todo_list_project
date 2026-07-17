@@ -5,8 +5,28 @@ import 'regenerator-runtime/runtime'
 export let projectTasks = [];
 import {FormViewer} from './formviewer.js';
 
-let currentProject; // Is an instace of Project
+// let currentProject; // Is an instace of Project
 let projects =[];
+
+export function saveProjects() {
+    let localProjects = JSON.parse(localStorage.getItem("localProjectList")) ;
+    console.log(localProjects);
+    if(localProjects) {
+        projects = localProjects;
+    } else {
+        localStorage.setItem("localProjectList", JSON.stringify(projects));
+    }
+}
+
+export function todayDate() {
+    const todayDate = new Date();
+    let year = todayDate.getFullYear();
+    let month = (todayDate.getMonth()+1)<10
+                ? `0${todayDate.getMonth()+1}`
+                : todayDate.getMonth()+1;
+    let day = todayDate.getDate();
+    return `${year}-${month}-${day}`;
+}
 
 class Project {
     #taskList =[];
@@ -199,7 +219,6 @@ class MainView {
                 projectTasks = projects[value].taskList;
                 formViewer.showCreateTask(value);
                 projects[value].taskList = projectTasks;
-
             };
 
         }
@@ -233,6 +252,7 @@ class MainView {
 let item1 = new ChecklistItem("1 create project folder", true)
 let item2 = new ChecklistItem("2 create html file")
 let item3 = new ChecklistItem("3 create css file", true)
+let item4 = new ChecklistItem("4 upload to Github", true)
 
 let taskData1 = {
     projectId:"0",
@@ -257,20 +277,20 @@ let taskData11 = {
 let taskData2 = {
     projectId:"1",
     id: "0",
-    title: "Tarea 2",
-    description: "smdmsdlmdflmsdlmf",
+    title: "Task 2",
+    description: "This is a Test description",
     dueDate: "2030-05-03",
     priority: "low",
-    note: "kldsmñlmfñldsff",
-    checklist:[item1]
+    note: "This is a test Note",
+    checklist:[item4]
 }
 
 let task1 = new Task(taskData1);
 let task11 = new Task(taskData11);
 let task2 = new Task(taskData2);
-let logger = new CustomLogger();
+// let logger = new CustomLogger();
 // task1.deleteChecklistTask(1);
-logger.log(task1);
+// logger.log(task1);
 let formViewer = new FormViewer;
 let defaultProject1 = new Project("Welcome", 0);
 let defaultProject2 = new Project("Example", 1);
@@ -279,7 +299,7 @@ projects[0].addTaskToList(task1);
 projects[0].addTaskToList(task11);
 projects[1].addTaskToList(task2);
 // Al iniciar el proyecto actual es el primero de la lista
-currentProject = projects[0];
+// currentProject = projects[0];
 // console.log(projects);
 
 

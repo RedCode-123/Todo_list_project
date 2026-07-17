@@ -1,9 +1,8 @@
 "use strict";
-import {projectTasks, Task, ChecklistItem, mainView} from './main.js';
+import {projectTasks, Task, ChecklistItem, mainView, todayDate} from './main.js';
 import deleteImg from "./media/delete.svg";
 import editImg from "./media/edit.svg";
 import checkImg from "./media/check.svg";
-
 
 export class FormViewer {
     // <<FormViewer>>
@@ -28,15 +27,8 @@ export class FormViewer {
         this.#id = projectTasks.length;
         this.#title.value = "";
         this.#description.value = "";
-        // TODO Volverla una función
-        const todayDate = new Date();
-        let year = todayDate.getFullYear();
-        let month = (todayDate.getMonth()+1)<10
-                    ? `0${todayDate.getMonth()+1}`
-                    : todayDate.getMonth()+1;
-        let day = todayDate.getDate();
-        console.log(`${day}-${month}-${year}`);
-        this.#dueDate.value = `${year}-${month}-${day}`;
+        // this.#dueDate.value = `${year}-${month}-${day}`;
+        this.#dueDate.value = todayDate();
         // this.#dueDate.value = todayDate.toISOString().slice(0,10);
         this.#priority.value = "medium";
         this.#note.value = "";
@@ -78,7 +70,7 @@ export class FormViewer {
     // <<showCreateTask>>
         this.#title.value = "";
         this.#description.value = "";
-        this.#dueDate.value = "";
+        this.#dueDate.value = todayDate();
         this.#priority.value = "";
         this.#note.value = "";
         this.#checklist = [];
